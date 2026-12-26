@@ -16,7 +16,7 @@ A small model that reads another reasoning model's raw chain of thought as it st
 | Output | title + rolling summary deltas |
 | Streaming | persistent KV cache, one session per request |
 | Thinking | off (the summarizer emits no reasoning tokens) |
-| Decision field | `reasoning_mode`: `summary` (default) or `off` |
+| Request field | `reasoning_mode`: `summary` (default) or `off` |
 | Latency | title and first summary at ~3.5 s after request (DeepSeek upstream, Apple M5) |
 | Languages | English |
 | License | Source-available, MITNC Strict |
@@ -43,7 +43,7 @@ $ python client.py "Alice is older than Bob, Bob is older than Carol, Carol is o
 
 [3.50s TITLE] Who is the oldest
 [3.50s SUM+]  I'm following the age comparisons in order to find the top of the chain.
-  [5.13s SUM+]  The chain leads to Alice as the oldest.
+[5.13s SUM+]  The chain leads to Alice as the oldest.
 content:      The oldest is **Alice**.
 ```
 
@@ -70,7 +70,13 @@ python gateway.py          # http://127.0.0.1:8097/v1
 python client.py "A train travels at 60 km/h for 2 hours, then at 40 km/h for 3 hours. How far does it go in total?"
 ```
 
-AIF Salvia loads the weights in `model/` directly. Set `COMPACTOR_MODEL_DIR` to point at a different model directory.
+The weights live on Hugging Face. Pull them next to the code once:
+
+```bash
+hf download Artificially-Intelligent-Foundation/aif-salvia --include "model/*" --local-dir .
+```
+
+AIF Salvia then loads `model/` directly. Set `COMPACTOR_MODEL_DIR` to point at a different directory.
 
 Streaming response fields:
 
@@ -84,13 +90,15 @@ Non-streaming responses carry `message.reasoning_title`, `message.reasoning_cont
 
 ## Files
 
-- `model/`: AIF Salvia weights (`model.safetensors`, config, tokenizer)
-- `gguf/aif-salvia-Q4_K_M.gguf`: 4-bit GGUF (1.1 GB)
+This repository (GitHub) carries the code and charts. The weights and the GGUF live on [Hugging Face](https://huggingface.co/Artificially-Intelligent-Foundation/aif-salvia):
+
+- `model/` (Hugging Face): AIF Salvia weights (`model.safetensors`, config, tokenizer)
+- `gguf/aif-salvia-Q4_K_M.gguf` (Hugging Face): 4-bit GGUF (1.1 GB)
 - `summarizer.py`: streaming summarizer session (persistent KV cache)
 - `gateway.py`: OpenAI-compatible gateway (port 8097)
 - `client.py`, `examples/demo.py`: streaming client
-- `charts/`: banner, pipeline, timeline
-- `requirements.txt`
+- `make_charts.py`, `charts/`: banner, pipeline, timeline
+- `requirements.txt`, `LICENSE`, `CLAUDE.md`, `NOTICE`
 
 ## Safety
 
