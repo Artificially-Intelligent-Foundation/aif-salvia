@@ -1,7 +1,7 @@
 """Charts for the AIF Salvia model card (white bg, Plus Jakarta Sans, flat colours)."""
 from PIL import Image, ImageDraw, ImageFont
 
-FONT = "aif_salvia/PlusJakartaSans.ttf"
+FONT = "safety/fonts/PlusJakartaSans.ttf"
 S = 2
 BG, INK, MUTED, SUB, LINE = "#ffffff", "#0b1220", "#64748b", "#94a3b8", "#e2e8f0"
 ACCENT = "#6ea8ff"
