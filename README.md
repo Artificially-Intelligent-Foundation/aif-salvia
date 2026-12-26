@@ -4,7 +4,7 @@
 
 A small model that reads another reasoning model's raw chain of thought as it streams and writes a short title plus a high-level summary in real time. It runs behind an OpenAI-compatible gateway: the client's `reasoning_content` is the live summary, `reasoning_title` is the title, and the answer passes through untouched.
 
-[aif.fuzzing.uk](https://aif.fuzzing.uk)
+[aif.fuzzing.uk](https://aif.fuzzing.uk) · [Hugging Face](https://huggingface.co/Artificially-Intelligent-Foundation/aif-salvia) · [AIF org](https://huggingface.co/Artificially-Intelligent-Foundation)
 
 ## Specification
 
