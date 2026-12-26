@@ -12,7 +12,7 @@ A small model that reads another reasoning model's raw chain of thought as it st
 |---|---|
 | Model | AIF Salvia (1.7B params, fp16) |
 | Base model | Spark-X2.6-1.7B |
-| Size | 3.4 GB |
+| Size | 3.4 GB fp16 · 1.1 GB Q4_K_M GGUF |
 | Output | title + rolling summary deltas |
 | Streaming | persistent KV cache, one session per request |
 | Thinking | off (the summarizer emits no reasoning tokens) |
@@ -85,6 +85,7 @@ Non-streaming responses carry `message.reasoning_title`, `message.reasoning_cont
 ## Files
 
 - `model/`: AIF Salvia weights (`model.safetensors`, config, tokenizer)
+- `gguf/aif-salvia-Q4_K_M.gguf`: 4-bit GGUF (1.1 GB)
 - `summarizer.py`: streaming summarizer session (persistent KV cache)
 - `gateway.py`: OpenAI-compatible gateway (port 8097)
 - `client.py`, `examples/demo.py`: streaming client
